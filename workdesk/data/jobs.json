@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "home": "Taman Sentosa, Klang",
- "searched": "JobStreet：巴生、莎阿南一带的开发职位，以及全马的远程、WFH 开发职位；Hiredly：全马的开发、全栈和远程职位",
+ "searched": "JobStreet：巴生、莎阿南、Subang、Puchong 一带的开发、AI、IT 运维、数据和测试职位，以及全马的远程职位；Hiredly：全马的开发、全栈和远程职位",
  "jobs": [
   {
    "id": "h-aetherion-fs",
@@ -26,7 +26,7 @@
    "posted": "2026-10-21",
    "source": "Hiredly",
    "url": "https://my.hiredly.com/jobs/jobs-malaysia-aetherion-dataworks-sdn-bhd-job-full-stack-developer-wfh-mandarin",
-   "isNew": true,
+   "isNew": false,
    "stack": [
     "Go",
     "Node.js",
@@ -35,7 +35,8 @@
     "PostgreSQL",
     "Redis"
    ],
-   "fitShort": "项目可抵经验"
+   "fitShort": "项目可抵经验",
+   "cat": "fullstack"
   },
   {
    "id": "96171917",
@@ -60,12 +61,13 @@
    "posted": "2026-11-27",
    "source": "JobStreet",
    "url": "https://my.jobstreet.com/job/96171917",
-   "isNew": true,
+   "isNew": false,
    "stack": [
     "生成式 AI",
     "文件搜索",
     "流程自动化"
-   ]
+   ],
+   "cat": "ai"
   },
   {
    "id": "96672918",
@@ -90,14 +92,15 @@
    "posted": "2026-12-28",
    "source": "JobStreet",
    "url": "https://my.jobstreet.com/job/96672918",
-   "isNew": true,
+   "isNew": false,
    "stack": [
     "React",
     "TypeScript",
     "Python Flask",
     "PostgreSQL"
    ],
-   "fitShort": "要 1 年·可试投"
+   "fitShort": "要 1 年·可试投",
+   "cat": "fullstack"
   },
   {
    "id": "96339647",
@@ -128,7 +131,8 @@
     "NestJS",
     "Next.js",
     "Docker"
-   ]
+   ],
+   "cat": "fullstack"
   },
   {
    "id": "96482503",
@@ -158,7 +162,8 @@
     "软件测试",
     "测试用例"
    ],
-   "fitShort": "欢迎应届生"
+   "fitShort": "欢迎应届生",
+   "cat": "qa"
   },
   {
    "id": "96501307",
@@ -180,7 +185,7 @@
    "why": "可以拿真实项目练手，适合在等全职 offer 时先做",
    "risk": "不是全职：先按功能接，之后才可能转兼职或全职",
    "posted": "2026-12-16",
-   "fullstack": false,
+   "fullstack": true,
    "source": "JobStreet",
    "url": "https://my.jobstreet.com/job/96501307",
    "isNew": false,
@@ -188,7 +193,8 @@
     "Python",
     "Django",
     "HTML/CSS/JS"
-   ]
+   ],
+   "cat": "fullstack"
   },
   {
    "id": "96483334",
@@ -219,7 +225,8 @@
     "Power BI",
     "Python",
     "Azure"
-   ]
+   ],
+   "cat": "data"
   },
   {
    "id": "96507452",
@@ -249,7 +256,8 @@
     "C++",
     "MSSQL/MySQL",
     "Git"
-   ]
+   ],
+   "cat": "software"
   },
   {
    "id": "96393114",
@@ -278,7 +286,8 @@
    "stack": [
     "AI agent",
     "企业数据整合"
-   ]
+   ],
+   "cat": "ai"
   },
   {
    "id": "96270906",
@@ -306,7 +315,8 @@
    "isNew": false,
    "stack": [
     "Java"
-   ]
+   ],
+   "cat": "software"
   },
   {
    "id": "96290774",
@@ -335,7 +345,8 @@
    "stack": [
     "配置器软件",
     "数据库"
-   ]
+   ],
+   "cat": "software"
   },
   {
    "id": "96278709",
@@ -365,7 +376,8 @@
     "Power BI",
     "Power Automate",
     "Power Apps"
-   ]
+   ],
+   "cat": "data"
   },
   {
    "id": "96121273",
@@ -396,7 +408,8 @@
     "JavaScript",
     "React",
     "Node.js"
-   ]
+   ],
+   "cat": "fullstack"
   },
   {
    "id": "96347393",
@@ -425,7 +438,8 @@
    "stack": [
     "React",
     "Node.js"
-   ]
+   ],
+   "cat": "fullstack"
   },
   {
    "id": "96591222",
@@ -447,14 +461,15 @@
    "why": "真正的入门开发岗，门槛最低",
    "risk": "薪水偏低，要进办公室",
    "posted": "2026-12-21",
-   "fullstack": false,
+   "fullstack": true,
    "source": "JobStreet",
    "url": "https://my.jobstreet.com/job/96591222",
    "isNew": false,
    "stack": [
     "PHP",
     "Laravel"
-   ]
+   ],
+   "cat": "fullstack"
   },
   {
    "id": "96608075",
@@ -485,7 +500,8 @@
     "AI",
     "机器人"
    ],
-   "fitShort": "欢迎应届生"
+   "fitShort": "欢迎应届生",
+   "cat": "data"
   },
   {
    "id": "96509318",
@@ -518,7 +534,8 @@
     "Node.js",
     "PostgreSQL",
     "PHP"
-   ]
+   ],
+   "cat": "fullstack"
   },
   {
    "id": "h-glodon-fs",
@@ -543,13 +560,857 @@
    "posted": "2026-12-10",
    "source": "Hiredly",
    "url": "https://my.hiredly.com/jobs/jobs-malaysia-glodon-software-sdn-bhd-job-full-stack-java-development-fresh-graduate-welcome",
-   "isNew": true,
+   "isNew": false,
    "stack": [
     "Java",
     "Spring Boot",
     "Vue/React",
     "MySQL",
     "Redis"
+   ],
+   "cat": "fullstack"
+  },
+  {
+   "id": "96323623",
+   "cat": "ops",
+   "title": "IT Executive",
+   "company": "Mah Sing Plastics Industries Sdn Bhd",
+   "mode": "onsite",
+   "area": "Port Klang",
+   "km": 12,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "welcome",
+   "freshNote": "写明鼓励应届生申请，2 年以内经验也欢迎",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "medium",
+   "zhNote": "本地华人企业（Mah Sing 集团的塑料厂）",
+   "rating": 3.8,
+   "reviews": 11,
+   "why": "离家近，管公司的电脑、网络、ERP 帐号和备份，跟你实习做的事很接近",
+   "risk": "要进办公室；工厂 IT 偏维护，不是写程序",
+   "posted": "2026-12-08",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96323623",
+   "isNew": true,
+   "stack": [
+    "Windows",
+    "Microsoft 365",
+    "网络",
+    "ERP"
+   ]
+  },
+  {
+   "id": "96024551",
+   "cat": "ops",
+   "title": "Junior IT Support",
+   "company": "J&T Express (Malaysia) Sdn Bhd",
+   "mode": "onsite",
+   "area": "Shah Alam（物流仓）",
+   "km": 18,
+   "salMin": 2900,
+   "salMax": 3200,
+   "salNote": "",
+   "fresh": "none",
+   "freshNote": "没写年资，职位名就是 Junior",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "广告写明要流利的华语（说、写、打字都要）",
+   "rating": 3.8,
+   "reviews": 102,
+   "why": "华语环境最明确的运维职位之一，评价多而且不错",
+   "risk": "薪水偏低；在仓库现场支援，可能要轮班",
+   "posted": "2026-12-11",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96024551",
+   "isNew": true,
+   "stack": [
+    "桌面支援",
+    "仓库系统",
+    "网络"
+   ]
+  },
+  {
+   "id": "96269084",
+   "cat": "ops",
+   "title": "Tech Support Engineer (Fresh Grads)",
+   "company": "Whale Cloud Technology Malaysia Sdn Bhd",
+   "mode": "onsite",
+   "area": "Shah Alam",
+   "km": 18,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "welcome",
+   "freshNote": "职位名写明招应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "广告要求英文和中文都流利；阿里巴巴旗下的浩鲸科技",
+   "rating": null,
+   "reviews": 0,
+   "why": "专门招应届生，会用到 SQL、Unix、Shell 或 Python 脚本，比一般 IT 支援技术含量高",
+   "risk": "刊登快一个月，可能快截止；JobStreet 没有评分",
+   "posted": "2026-12-04",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96269084",
+   "isNew": true,
+   "stack": [
+    "SQL",
+    "PL/SQL",
+    "Unix",
+    "Shell",
+    "Python"
+   ]
+  },
+  {
+   "id": "96246082",
+   "cat": "ops",
+   "title": "SOC Analyst (L1)",
+   "company": "Private Advertiser（匿名）",
+   "mode": "onsite",
+   "area": "Klang",
+   "km": 8,
+   "salMin": 3200,
+   "salMax": 4000,
+   "salNote": "",
+   "fresh": "welcome",
+   "freshNote": "写 0–2 年经验，适合入门",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": null,
+   "reviews": 0,
+   "why": "离家最近的 IT 职位，入门做网络安全监控，之后能往资安发展",
+   "risk": "24 小时轮班（包括夜班）；匿名公司，面试前先问清楚是谁",
+   "posted": "2026-12-03",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96246082",
+   "isNew": true,
+   "stack": [
+    "网络安全监控",
+    "事件处理"
+   ]
+  },
+  {
+   "id": "96609726",
+   "cat": "ops",
+   "title": "Technical Support & Application Engineer",
+   "company": "Precision Control Sdn Bhd",
+   "mode": "onsite",
+   "area": "Shah Alam",
+   "km": 18,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "welcome",
+   "freshNote": "广告提到欢迎应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": 4.0,
+   "reviews": 25,
+   "why": "支援工业软件（AVEVA、SCADA）和工业网络，偶尔可以远程处理，评分 4.0",
+   "risk": "要到客户现场；偏工业自动化，不是一般 IT",
+   "posted": "2026-12-23",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96609726",
+   "isNew": true,
+   "stack": [
+    "AVEVA",
+    "SCADA",
+    "工业网络"
+   ]
+  },
+  {
+   "id": "96588293",
+   "cat": "ops",
+   "title": "ERP & IT Executive",
+   "company": "Ban Seng Plastic Industries & Assembly Sdn Bhd",
+   "mode": "onsite",
+   "area": "Shah Alam（有时去 Ijok 分厂）",
+   "km": 18,
+   "salMin": 3500,
+   "salMax": 5250,
+   "salNote": "",
+   "fresh": "mixed",
+   "freshNote": "写 1–3 年，但欢迎有 ERP 或数据库实习经验的应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "medium",
+   "zhNote": "华语是加分",
+   "rating": 4.4,
+   "reviews": 8,
+   "why": "薪水清楚，评分 4.4 是这批最高的；管 ERP 和数据库，跟你的资讯系统背景对口",
+   "risk": "要两边跑；需要 ERP 或数据库实习经验才比较有机会",
+   "posted": "2026-12-22",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96588293",
+   "isNew": true,
+   "stack": [
+    "ERP",
+    "数据库",
+    "IT 支援"
+   ],
+   "fitShort": "有实习可投"
+  },
+  {
+   "id": "96240906",
+   "cat": "ops",
+   "title": "IT Assistant – ERP Support & Reporting",
+   "company": "Percetakan Mun Sun Sdn Bhd",
+   "mode": "onsite",
+   "area": "Shah Alam",
+   "km": 18,
+   "salMin": 2000,
+   "salMax": 3000,
+   "salNote": "",
+   "fresh": "welcome",
+   "freshNote": "写明鼓励应届生申请",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "要会华语或广东话",
+   "rating": null,
+   "reviews": 0,
+   "why": "做 ERP 支援和报表，会用到 Python（Pandas），华语环境明确",
+   "risk": "薪水很低（RM2,000–3,000）；刊登快一个月",
+   "posted": "2026-12-03",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96240906",
+   "isNew": true,
+   "stack": [
+    "ERP",
+    "Python Pandas",
+    "Excel 报表"
+   ]
+  },
+  {
+   "id": "96478185",
+   "cat": "ops",
+   "title": "IT Executive",
+   "company": "D Blue Management Sdn Bhd",
+   "mode": "onsite",
+   "area": "Bandar Puteri Puchong",
+   "km": 27,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "none",
+   "freshNote": "没写年资，有 IT 支援实习经验会优先",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": null,
+   "reviews": 0,
+   "why": "你有 IT 支援的实习，正好是他们写的优先条件",
+   "risk": "离家约 27 公里，要进办公室",
+   "posted": "2026-12-16",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96478185",
+   "isNew": true,
+   "stack": [
+    "硬件",
+    "软件",
+    "网络",
+    "技术支援"
+   ]
+  },
+  {
+   "id": "96674160",
+   "cat": "ops",
+   "title": "NOC Engineer",
+   "company": "GCI Science & Technology (Malaysia) Sdn Bhd",
+   "mode": "onsite",
+   "area": "Subang Jaya",
+   "km": 25,
+   "salMin": 3000,
+   "salMax": 3000,
+   "salNote": "",
+   "fresh": "welcome",
+   "freshNote": "写明欢迎应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": 4.0,
+   "reviews": 7,
+   "why": "网络运营中心入门职位，评分 4.0",
+   "risk": "薪水只有 RM3,000；通常要轮班",
+   "posted": "2026-12-29",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96674160",
+   "isNew": true,
+   "stack": [
+    "TCP/IP",
+    "LAN/WAN",
+    "网络监控"
+   ]
+  },
+  {
+   "id": "96603923",
+   "cat": "ops",
+   "title": "Associate Engineer, NOC",
+   "company": "KS IT Solutions Sdn Bhd",
+   "mode": "onsite",
+   "area": "Glenmarie, Shah Alam",
+   "km": 24,
+   "salMin": 3000,
+   "salMax": 4000,
+   "salNote": "",
+   "fresh": "welcome",
+   "freshNote": "写 0–2 年，鼓励应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": null,
+   "reviews": 0,
+   "why": "网络运营入门职位，学路由、交换、光纤",
+   "risk": "要进办公室，可能要轮班",
+   "posted": "2026-12-23",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96603923",
+   "isNew": true,
+   "stack": [
+    "TCP/IP",
+    "路由",
+    "交换"
+   ]
+  },
+  {
+   "id": "96200463",
+   "cat": "ops",
+   "title": "Technical Helpdesk Specialist (Contract)",
+   "company": "REDtone Digital Berhad",
+   "mode": "onsite",
+   "area": "Puchong",
+   "km": 27,
+   "salMin": 2500,
+   "salMax": 2900,
+   "salNote": "",
+   "fresh": "welcome",
+   "freshNote": "广告提到欢迎应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": 3.9,
+   "reviews": 17,
+   "why": "电信公司的技术热线，入门门槛低",
+   "risk": "合约职位；24 小时轮班；薪水低",
+   "posted": "2026-12-01",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96200463",
+   "isNew": true,
+   "stack": [
+    "技术热线",
+    "网络"
+   ]
+  },
+  {
+   "id": "96279807",
+   "cat": "ops",
+   "title": "IT Technician",
+   "company": "CTRM Holdings Sdn Bhd",
+   "mode": "onsite",
+   "area": "Subang Airport",
+   "km": 28,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "mixed",
+   "freshNote": "写 1–2 年，但有相关实习的应届生也会考虑",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": 4.1,
+   "reviews": 75,
+   "why": "评价多，评分 4.1，你的实习经验符合他们写的条件",
+   "risk": "偏技术员，要求只到文凭，对学位生来说偏低",
+   "posted": "2026-12-04",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96279807",
+   "isNew": true,
+   "stack": [
+    "Windows",
+    "IT 支援",
+    "硬件"
+   ],
+   "fitShort": "有实习可投"
+  },
+  {
+   "id": "96394744",
+   "cat": "ops",
+   "title": "Helpdesk",
+   "company": "Kyocera Document Solutions Malaysia",
+   "mode": "onsite",
+   "area": "Glenmarie, Shah Alam",
+   "km": 24,
+   "salMin": 2500,
+   "salMax": 3000,
+   "salNote": "",
+   "fresh": "none",
+   "freshNote": "没写年资，要有客服或 helpdesk 经验",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "weak",
+   "zhNote": "日资公司",
+   "rating": null,
+   "reviews": 0,
+   "why": "入门 helpdesk，处理打印机和影印机的问题",
+   "risk": "薪水低；偏客服",
+   "posted": "2026-12-11",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96394744",
+   "isNew": true,
+   "stack": [
+    "Helpdesk",
+    "打印机",
+    "CRM"
+   ]
+  },
+  {
+   "id": "96303341",
+   "cat": "ops",
+   "title": "Client Services Specialist – Software Support",
+   "company": "Private Advertiser（匿名）",
+   "mode": "remote",
+   "area": "全远程（要住在 KL 一带）",
+   "km": null,
+   "salMin": 5000,
+   "salMax": 6500,
+   "salNote": "",
+   "fresh": "none",
+   "freshNote": "没写年资",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "写明英文和华语都要流利",
+   "rating": null,
+   "reviews": 0,
+   "why": "全远程、薪水高的软件支援职位，华语环境明确",
+   "risk": "要轮班；匿名公司，先问清楚是谁",
+   "posted": "2026-12-05",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96303341",
+   "isNew": true,
+   "stack": [
+    "软件配置",
+    "远程排障",
+    "系统更新"
+   ]
+  },
+  {
+   "id": "96629346",
+   "cat": "ops",
+   "title": "IT Client Services Specialist (WFH)",
+   "company": "Rikruut（招聘公司）",
+   "mode": "remote",
+   "area": "在家工作（KL）",
+   "km": null,
+   "salMin": 4500,
+   "salMax": 6500,
+   "salNote": "",
+   "fresh": "none",
+   "freshNote": "没写年资",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "写明华语和英文都要流利",
+   "rating": null,
+   "reviews": 0,
+   "why": "在家工作的 IT 客户服务，薪水不错",
+   "risk": "经招聘公司刊登，真正雇主还不知道",
+   "posted": "2026-12-24",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96629346",
+   "isNew": true,
+   "stack": [
+    "IT 客户支援",
+    "SLA",
+    "知识库"
+   ]
+  },
+  {
+   "id": "96005787",
+   "cat": "ops",
+   "title": "Support Specialist L1, POS",
+   "company": "Shiji Malaysia Sdn Bhd",
+   "mode": "remote",
+   "area": "远程（KL）",
+   "km": null,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "none",
+   "freshNote": "没写年资，是 L1 入门支援",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "medium",
+   "zhNote": "中国石基集团旗下，做酒店餐饮系统",
+   "rating": null,
+   "reviews": 0,
+   "why": "远程支援酒店和餐厅的 POS 系统，入门级",
+   "risk": "刊登超过 30 天；薪水没写",
+   "posted": "2026-11-28",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96005787",
+   "isNew": true,
+   "stack": [
+    "POS",
+    "远程支援"
+   ]
+  },
+  {
+   "id": "96455325",
+   "cat": "ops",
+   "title": "IT Customer Service (Remote)",
+   "company": "LARUS Limited",
+   "mode": "remote",
+   "area": "远程",
+   "km": null,
+   "salMin": 4500,
+   "salMax": 5000,
+   "salNote": "",
+   "fresh": "stretch",
+   "freshNote": "广告提到想要有基础 IT 网络经验的人",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "要会说华语和基本的华文书写",
+   "rating": 1.0,
+   "reviews": 3,
+   "why": "远程、要华语，做网络和 IP 管理相关的客服",
+   "risk": "JobStreet 只有 3 条评价，平均 1 分；可能要一些网络经验",
+   "posted": "2026-12-15",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96455325",
+   "isNew": true,
+   "stack": [
+    "网络",
+    "IP 管理",
+    "RPKI"
+   ],
+   "fitShort": "要一点网络经验"
+  },
+  {
+   "id": "94501100",
+   "cat": "data",
+   "title": "Data Analyst",
+   "company": "SEAhub Asia",
+   "mode": "remote",
+   "area": "远程优先（KL）",
+   "km": null,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "welcome",
+   "freshNote": "写 0–1 年经验",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": null,
+   "reviews": 0,
+   "why": "远程的数据分析入门职位，写明 0–1 年",
+   "risk": "刊登超过 30 天，可能已经招到人；薪水没写",
+   "posted": "2026-11-28",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/94501100",
+   "isNew": true,
+   "stack": [
+    "SQL",
+    "Excel",
+    "数据分析"
+   ]
+  },
+  {
+   "id": "96615080",
+   "cat": "data",
+   "title": "Data Operations Analyst",
+   "company": "NielsenIQ",
+   "mode": "onsite",
+   "area": "Subang Jaya",
+   "km": 25,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "welcome",
+   "freshNote": "写明应届生或 1 年经验都可以",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "weak",
+   "zhNote": "美资市场研究公司",
+   "rating": 3.4,
+   "reviews": 72,
+   "why": "大公司，招应届生，做数据处理和品质检查",
+   "risk": "偏数据运营，不是写程序；要进办公室",
+   "posted": "2026-12-23",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96615080",
+   "isNew": true,
+   "stack": [
+    "数据处理",
+    "Excel",
+    "品质检查"
+   ]
+  },
+  {
+   "id": "96362792",
+   "cat": "data",
+   "title": "Data Scientist（12 个月合约）",
+   "company": "Parallax Systems Sdn Bhd",
+   "mode": "onsite",
+   "area": "Subang Jaya",
+   "km": 25,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "none",
+   "freshNote": "没写年资",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "要用英文和华语跟团队沟通",
+   "rating": null,
+   "reviews": 0,
+   "why": "用 Python 和 SQL 做体育数据分析，华语环境明确",
+   "risk": "12 个月个人合约，不是正式员工；要进办公室",
+   "posted": "2026-12-09",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96362792",
+   "isNew": true,
+   "stack": [
+    "Python",
+    "SQL",
+    "数据分析"
+   ]
+  },
+  {
+   "id": "96648359",
+   "cat": "software",
+   "title": "Solutions Engineer",
+   "company": "Parallax Systems Sdn Bhd",
+   "mode": "onsite",
+   "area": "Subang Jaya",
+   "km": 25,
+   "salMin": 4000,
+   "salMax": 5500,
+   "salNote": "",
+   "fresh": "none",
+   "freshNote": "没写年资，说看重思考和学习能力",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "strong",
+   "zhNote": "写明要会华语和英文",
+   "rating": null,
+   "reviews": 0,
+   "why": "看重解决问题的能力多过经验，要写程序也要看数据",
+   "risk": "要进办公室",
+   "posted": "2026-12-25",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96648359",
+   "isNew": true,
+   "stack": [
+    "编程",
+    "数据分析",
+    "解决问题"
+   ]
+  },
+  {
+   "id": "96595010",
+   "cat": "qa",
+   "title": "Associate Automation QA Engineer",
+   "company": "Razer Inc.",
+   "mode": "onsite",
+   "area": "Shah Alam",
+   "km": 18,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "none",
+   "freshNote": "Associate 级，没写年资",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": null,
+   "reviews": 0,
+   "why": "游戏硬件大厂的自动化测试入门职位，跟你喜欢游戏的方向接近",
+   "risk": "要进办公室；JobStreet 没有足够评价",
+   "posted": "2026-12-22",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96595010",
+   "isNew": true,
+   "stack": [
+    "自动化测试",
+    "测试计划"
+   ]
+  },
+  {
+   "id": "96469126",
+   "cat": "qa",
+   "title": "Gaming QA Tester",
+   "company": "TransPerfect",
+   "mode": "onsite",
+   "area": "Subang Jaya",
+   "km": 25,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "none",
+   "freshNote": "没写年资",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": null,
+   "reviews": 0,
+   "why": "游戏测试，可以接触游戏开发流程",
+   "risk": "偏测试员；要进办公室",
+   "posted": "2026-11-28",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96469126",
+   "isNew": true,
+   "stack": [
+    "游戏测试",
+    "Bug 报告"
+   ]
+  },
+  {
+   "id": "96408331",
+   "cat": "ai",
+   "title": "AI Engineer (Solution)",
+   "company": "MaiStorage Technology Sdn Bhd",
+   "mode": "onsite",
+   "area": "Bandar Puteri Puchong",
+   "km": 27,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "mixed",
+   "freshNote": "1–2 年优先，但也接受应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "medium",
+   "zhNote": "台湾群联电子（Phison）旗下",
+   "rating": null,
+   "reviews": 0,
+   "why": "做 AI agent 加全栈：FastAPI 后端、Next.js 前端、Docker，最接近你想做的全栈加 AI",
+   "risk": "离家约 27 公里，要进办公室",
+   "posted": "2026-12-11",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96408331",
+   "isNew": true,
+   "stack": [
+    "Python",
+    "FastAPI",
+    "Next.js",
+    "Docker",
+    "RAG"
+   ]
+  },
+  {
+   "id": "96408306",
+   "cat": "ai",
+   "title": "AI Engineer (R&D)",
+   "company": "MaiStorage Technology Sdn Bhd",
+   "mode": "onsite",
+   "area": "Puchong",
+   "km": 27,
+   "salMin": 6000,
+   "salMax": 8000,
+   "salNote": "",
+   "fresh": "welcome",
+   "freshNote": "写 0–2 年，包括应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "medium",
+   "zhNote": "台湾群联电子（Phison）旗下",
+   "rating": null,
+   "reviews": 0,
+   "why": "薪水高，收应届生",
+   "risk": "要深入懂机器学习（PyTorch、Hugging Face），偏研究",
+   "posted": "2026-12-11",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96408306",
+   "isNew": true,
+   "stack": [
+    "PyTorch",
+    "Hugging Face",
+    "LLM"
+   ]
+  },
+  {
+   "id": "96328081",
+   "cat": "ai",
+   "title": "AI Engineer",
+   "company": "Boon Hua Motor Sdn Bhd",
+   "mode": "onsite",
+   "area": "Puchong",
+   "km": 27,
+   "salMin": 6900,
+   "salMax": 8500,
+   "salNote": "",
+   "fresh": "mixed",
+   "freshNote": "1–3 年优先，但欢迎有 AI 作品的应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": 1.3,
+   "reviews": 3,
+   "why": "薪水这批最高，有 AI 作品的应届生可以投",
+   "risk": "JobStreet 3 条评价平均 1.3 分，面试时多问工作环境",
+   "posted": "2026-12-08",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96328081",
+   "isNew": true,
+   "stack": [
+    "Python",
+    "TypeScript",
+    "LLM API"
+   ],
+   "fitShort": "有作品可投"
+  },
+  {
+   "id": "96194633",
+   "cat": "ai",
+   "title": "Machine Learning Engineer (Computer Vision & IoT)",
+   "company": "TIDE Analytics Sdn Bhd",
+   "mode": "onsite",
+   "area": "Shah Alam",
+   "km": 18,
+   "salMin": null,
+   "salMax": null,
+   "salNote": "没写",
+   "fresh": "welcome",
+   "freshNote": "广告提到欢迎应届生",
+   "role": "dev",
+   "fullstack": false,
+   "zh": "unknown",
+   "zhNote": "",
+   "rating": null,
+   "reviews": 0,
+   "why": "做电脑视觉和物联网，收应届生",
+   "risk": "要会 C++ 或 Python 和机器学习；只限马来西亚公民",
+   "posted": "2026-12-01",
+   "source": "JobStreet",
+   "url": "https://my.jobstreet.com/job/96194633",
+   "isNew": true,
+   "stack": [
+    "Python",
+    "C++",
+    "电脑视觉",
+    "IoT"
    ]
   }
  ],
@@ -833,7 +1694,241 @@
    "cat": "far",
    "reason": "看作品不看年资的全栈岗，但在 Cyberjaya",
    "url": "https://my.jobstreet.com/job/96278530"
+  },
+  {
+   "id": "96326250",
+   "title": "IT Infrastructure & Support Executive",
+   "company": "CLL Systems",
+   "cat": "exp",
+   "reason": "要至少 2 年",
+   "url": "https://my.jobstreet.com/job/96326250"
+  },
+  {
+   "id": "96594131",
+   "title": "IT Executive",
+   "company": "Beaconhouse",
+   "cat": "exp",
+   "reason": "要 3–5 年",
+   "url": "https://my.jobstreet.com/job/96594131"
+  },
+  {
+   "id": "96603567",
+   "title": "Infra & System Support",
+   "company": "Big Pharmacy",
+   "cat": "exp",
+   "reason": "要 2–4 年",
+   "url": "https://my.jobstreet.com/job/96603567"
+  },
+  {
+   "id": "96223346",
+   "title": "IT & General Affairs Executive",
+   "company": "Yokohama Tyre",
+   "cat": "exp",
+   "reason": "要 2–4 年",
+   "url": "https://my.jobstreet.com/job/96223346"
+  },
+  {
+   "id": "96662653",
+   "title": "IT Support Engineer",
+   "company": "Alphamatic Systems",
+   "cat": "exp",
+   "reason": "要 2 年以上",
+   "url": "https://my.jobstreet.com/job/96662653"
+  },
+  {
+   "id": "96238424",
+   "title": "IT Support Engineer",
+   "company": "Talent Recruit",
+   "cat": "exp",
+   "reason": "要 1–2 年",
+   "url": "https://my.jobstreet.com/job/96238424"
+  },
+  {
+   "id": "96337768",
+   "title": "IT Executive",
+   "company": "SNT Global Logistics",
+   "cat": "exp",
+   "reason": "要 2–3 年",
+   "url": "https://my.jobstreet.com/job/96337768"
+  },
+  {
+   "id": "96242873",
+   "title": "Desktop Support",
+   "company": "MTS Global",
+   "cat": "exp",
+   "reason": "要 3–5 年",
+   "url": "https://my.jobstreet.com/job/96242873"
+  },
+  {
+   "id": "96472499",
+   "title": "IT Executive",
+   "company": "Suzuki",
+   "cat": "exp",
+   "reason": "要 2 年 ERP",
+   "url": "https://my.jobstreet.com/job/96472499"
+  },
+  {
+   "id": "96586553",
+   "title": "IT Executive (Enterprise Apps)",
+   "company": "Lam Soon",
+   "cat": "exp",
+   "reason": "要 2 年",
+   "url": "https://my.jobstreet.com/job/96586553"
+  },
+  {
+   "id": "96640828",
+   "title": "Application Support Engineer",
+   "company": "HATIO",
+   "cat": "exp",
+   "reason": "要 1–3 年",
+   "url": "https://my.jobstreet.com/job/96640828"
+  },
+  {
+   "id": "96290786",
+   "title": "IT Infrastructure & Network Engineer",
+   "company": "Sydney Cake House",
+   "cat": "exp",
+   "reason": "要 1–2 年",
+   "url": "https://my.jobstreet.com/job/96290786"
+  },
+  {
+   "id": "96217277",
+   "title": "Junior Firewall & Network Security Engineer",
+   "company": "Inter-City MPC",
+   "cat": "exp",
+   "reason": "要 1–2 年",
+   "url": "https://my.jobstreet.com/job/96217277"
+  },
+  {
+   "id": "96298646",
+   "title": "IT Helpdesk cum Junior Infra Engineer",
+   "company": "HKM",
+   "cat": "exp",
+   "reason": "要至少 1 年",
+   "url": "https://my.jobstreet.com/job/96298646"
+  },
+  {
+   "id": "96393890",
+   "title": "Network Engineer",
+   "company": "REDtone",
+   "cat": "exp",
+   "reason": "要 1–3 年",
+   "url": "https://my.jobstreet.com/job/96393890"
+  },
+  {
+   "id": "96251479",
+   "title": "IT Operation Support (L1)",
+   "company": "Unotech",
+   "cat": "exp",
+   "reason": "远程，但要 24 小时监控经验",
+   "url": "https://my.jobstreet.com/job/96251479"
+  },
+  {
+   "id": "96239775",
+   "title": "Service Desk Analyst",
+   "company": "Advance IT Services",
+   "cat": "exp",
+   "reason": "远程，但要 1–2 年",
+   "url": "https://my.jobstreet.com/job/96239775"
+  },
+  {
+   "id": "96150613",
+   "title": "Helpdesk",
+   "company": "Infomina",
+   "cat": "exp",
+   "reason": "远程，但要 1–5 年",
+   "url": "https://my.jobstreet.com/job/96150613"
+  },
+  {
+   "id": "96359171",
+   "title": "Application Support Engineer",
+   "company": "amIT global",
+   "cat": "exp",
+   "reason": "远程，但要 2–5 年",
+   "url": "https://my.jobstreet.com/job/96359171"
+  },
+  {
+   "id": "96406125",
+   "title": "IT Infrastructure Engineer",
+   "company": "A-ChieveMent Solution",
+   "cat": "exp",
+   "reason": "远程，但要 3 年",
+   "url": "https://my.jobstreet.com/job/96406125"
+  },
+  {
+   "id": "96202042",
+   "title": "Software QA Engineer",
+   "company": "Accordia Global",
+   "cat": "exp",
+   "reason": "要 1–2 年",
+   "url": "https://my.jobstreet.com/job/96202042"
+  },
+  {
+   "id": "96252830",
+   "title": "Automation Tester",
+   "company": "Hypaship",
+   "cat": "exp",
+   "reason": "远程，但要 2 年以上",
+   "url": "https://my.jobstreet.com/job/96252830"
+  },
+  {
+   "id": "96246628",
+   "title": "AI Engineer",
+   "company": "BD Agriculture",
+   "cat": "exp",
+   "reason": "要 3 年",
+   "url": "https://my.jobstreet.com/job/96246628"
+  },
+  {
+   "id": "96271899",
+   "title": "AI Solutions Specialist",
+   "company": "Sunway Malls",
+   "cat": "exp",
+   "reason": "要 3–5 年",
+   "url": "https://my.jobstreet.com/job/96271899"
+  },
+  {
+   "id": "96277023",
+   "title": "Junior Data Scientist",
+   "company": "Sunway Fintech",
+   "cat": "exp",
+   "reason": "要 4–6 年",
+   "url": "https://my.jobstreet.com/job/96277023"
+  },
+  {
+   "id": "96603378",
+   "title": "Business Analyst",
+   "company": "Emart24",
+   "cat": "exp",
+   "reason": "要 3–5 年",
+   "url": "https://my.jobstreet.com/job/96603378"
   }
  ],
- "version": 1
+ "version": 2,
+ "categories": [
+  {
+   "id": "fullstack",
+   "name": "全栈 / Web"
+  },
+  {
+   "id": "ai",
+   "name": "AI"
+  },
+  {
+   "id": "ops",
+   "name": "IT 运维 / 支援"
+  },
+  {
+   "id": "data",
+   "name": "数据 / BI"
+  },
+  {
+   "id": "software",
+   "name": "软件开发"
+  },
+  {
+   "id": "qa",
+   "name": "测试 / QA"
+  }
+ ]
 }

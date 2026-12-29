@@ -1,6 +1,6 @@
 // 工作台 service worker：程序文件先用缓存、背景更新；资料文件先上网拿最新的，离线时才用缓存。
-const VERSION = 'wd-v1';
-const SHELL = ['./', './index.html', './app.css', './js/app.js', './manifest.webmanifest',
+const VERSION = 'wd-v2';
+const SHELL = ['./', './index.html', './app.css?v=3', './js/app.js?v=3', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
 self.addEventListener('install', e => {
