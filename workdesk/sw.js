@@ -1,6 +1,6 @@
 // 有网络时一律拿最新的文件，没网络时才用缓存。
-const VERSION = 'wd-v4';
-const SHELL = ['./', './index.html', './app.css?v=4', './js/app.js?v=4', './manifest.webmanifest', './data/jobs.json',
+const VERSION = 'wd-v5';
+const SHELL = ['./', './index.html', './app.css?v=5', './js/app.js?v=5', './manifest.webmanifest', './data/jobs.json', './data/my.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));

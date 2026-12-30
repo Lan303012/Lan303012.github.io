@@ -25,12 +25,17 @@ const ART = {
   software: art('<rect x="16" y="16" width="90" height="62" rx="9" fill="#15161c"/><path d="M42 36L30 47l12 11M80 36l12 11-12 11M66 32L56 62" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 80h110l-7 12H13z" fill="#2b4df0"/>'),
   qa: art('<rect x="20" y="10" width="62" height="82" rx="9" fill="#fff"/><path d="M31 29l5 5 9-10M31 50l5 5 9-10" fill="none" stroke="#2b4df0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 30h18M53 51h12" stroke="#c9cede" stroke-width="6" stroke-linecap="round"/><path d="M91 80l14 14" stroke="#15161c" stroke-width="10" stroke-linecap="round"/><circle cx="79" cy="67" r="18" fill="#ffc93c" stroke="#15161c" stroke-width="7"/>')
 };
+Object.assign(ART, {
+  security: art('<path d="M60 8l38 13v26c0 24-16 39-38 47-22-8-38-23-38-47V21z" fill="#15161c"/><path d="M60 19l28 10v18c0 18-11 29-28 36z" fill="#2b4df0"/><circle cx="60" cy="46" r="10" fill="#ffc93c"/><path d="M60 50v16" stroke="#ffc93c" stroke-width="8" stroke-linecap="round"/>'),
+  ba: art('<rect x="42" y="10" width="38" height="24" rx="7" fill="#15161c"/><rect x="10" y="62" width="38" height="24" rx="7" fill="#fff"/><rect x="74" y="62" width="38" height="24" rx="7" fill="#2b4df0"/><path d="M61 34v14M29 62V48h64v14" fill="none" stroke="#15161c" stroke-width="5" stroke-linejoin="round"/><path d="M52 22h18" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/><path d="M20 74h18" stroke="#c9cede" stroke-width="5" stroke-linecap="round"/><path d="M84 74h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'),
+  pm: art('<rect x="10" y="14" width="98" height="78" rx="10" fill="#fff"/><rect x="18" y="24" width="24" height="24" rx="5" fill="#2b4df0"/><rect x="18" y="54" width="24" height="16" rx="5" fill="#ffc93c"/><rect x="47" y="24" width="24" height="16" rx="5" fill="#15161c"/><rect x="47" y="46" width="24" height="30" rx="5" fill="#8fe3c4"/><rect x="76" y="24" width="24" height="36" rx="5" fill="#ff9b7d"/>')
+});
 ART.all = art('<rect x="30" y="40" width="32" height="32" rx="9" fill="#ffc93c"/><rect x="68" y="40" width="32" height="32" rx="9" fill="#8fe3c4"/><rect x="30" y="78" width="32" height="32" rx="9" fill="#ff9b7d"/><rect x="68" y="78" width="32" height="32" rx="9" fill="#a8dbff"/>');
 
 /* 状态 */
-let D = null, CATS = [], hops = 0, evt = null, noteT, toastT;
+let D = null, M = null, MY = [], BY = {}, CATS = [], MCATS = [], hops = 0, evt = null, noteT, toastT;
 let marks = load('wd.marks', {});
-const set = Object.assign({ km: 20 }, load('wd.settings', {}));
+const set = Object.assign({ km: 20, zh: false }, load('wd.settings', {}));
 const ST = { saved: '想投', applied: '已投', interview: '面试中', offer: 'Offer', rejected: '没下文', nope: '不考虑' };
 const st = id => marks[id]?.status || '';
 function mark(id, p) {
@@ -54,14 +59,22 @@ const MODES = {
 };
 const open = j => ['', 'saved'].includes(st(j.id));
 const pool = (cat, m) => D.jobs.filter(j => open(j) && (cat === 'all' || j.cat === cat) && (!m || m === 'any' || MODES[m][3](j))).sort((a, b) => score(b) - score(a));
-const catName = id => id === 'all' ? '全部类型' : CATS.find(c => c.id === id)?.name || '其他';
+const catName = id => id === 'all' ? '全部类型' : [...MCATS, ...CATS].find(c => c.id === id)?.name || '其他';
+
+/* 全马来西亚：不看距离 */
+const REG = { remote: '在家工作', kl: '吉隆坡', selangor: '雪兰莪', penang: '槟城', johor: '柔佛', south: '马六甲、森美兰', north: '霹雳、吉打、玻璃市', east: '彭亨、登嘉楼、吉兰丹', borneo: '砂拉越、沙巴', other: '没写明地区' };
+const regOf = j => j.region || (j.mode === 'remote' ? 'remote' : /Kuala Lumpur|KLCC|KL /.test(j.area) ? 'kl' : 'selangor');
+const mscore = j => (j.mode === 'remote' ? 30 : j.mode === 'hybrid' ? 12 : 0) + (j.zh === 'strong' ? 25 : j.zh === 'medium' ? 8 : 0) + (j.salMin ? 5 + 25 * Math.max(0, Math.min(1, ((j.salMin + j.salMax) / 2 - 2500) / 4500)) : 6) + (j.fresh === 'welcome' ? 20 : j.fresh === 'mixed' ? 12 : 8) - (old(j) ? 8 : 0);
+const mpool = (cat, reg) => MY.filter(j => open(j) && j.fresh !== 'stretch' && (!set.zh || j.zh === 'strong') && (cat === 'all' || j.cat === cat) && (!reg || reg === 'any' || regOf(j) === reg)).sort((a, b) => mscore(b) - mscore(a));
+const seg = on => `<div class="seg"><a href="#home"${on ? '' : ' aria-current="page"'}>离家近和远程</a><a href="#my"${on ? ' aria-current="page"' : ''}>全马来西亚</a></div>`;
+const zhBtn = () => `<button class="sw" data-zh role="switch" aria-checked="${set.zh}"><span><b>只看一定要会中文的</b><small>广告写明必须会华语</small></span><i></i></button>`;
 
 /* 文字 */
 const co = s => s.replace(/\s*(Sdn\.?\s*Bhd\.?|Berhad|Pte\.?\s*Ltd\.?|Limited|Inc\.)/gi, '').trim();
 const pay = j => j.salMin ? `RM ${j.salMin.toLocaleString()}${j.salMax > j.salMin ? '–' + j.salMax.toLocaleString() : ''}` : j.salNote && j.salNote !== '没写' ? j.salNote.split('，')[0] : '薪水没写';
-const way = j => j.mode === 'remote' ? '在家工作' : (j.mode === 'hybrid' ? 'Hybrid，' : '') + `离家约 ${j.km} 公里`;
+const way = j => j.mode === 'remote' ? '在家工作' : j.km == null ? (j.mode === 'hybrid' ? 'Hybrid，' : '') + j.area : (j.mode === 'hybrid' ? 'Hybrid，' : '') + `离家约 ${j.km} 公里`;
 const exp = j => j.fitShort || { welcome: '收应届生', none: '没写要经验', mixed: '欢迎应届生', stretch: '可以试投' }[j.fresh];
-const fit = j => { const s = score(j); return s >= 70 ? '很适合你' : s >= 50 ? '还不错' : '可以考虑'; };
+const fit = j => { if (j.km == null && j.mode !== 'remote' || j.my) return REG[j.region]; const s = score(j); return s >= 70 ? '很适合你' : s >= 50 ? '还不错' : '可以考虑'; };
 const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const md = d => `${d.getMonth() + 1} 月 ${d.getDate()} 日`;
 const old = j => (Date.now() - date(j.posted)) / 864e5 > 21;
@@ -70,8 +83,8 @@ function toast(t) { $('toast').textContent = t; $('toast').classList.add('show')
 
 /* 1 选类型 */
 function home() {
-  const doing = D.jobs.filter(j => ['saved', 'applied', 'interview', 'offer'].includes(st(j.id)));
-  return `<div class="home"><h1>想找哪一类工作？</h1><p class="lead">选一个，我带你看最适合的。</p>
+  const doing = MY.filter(j => ['saved', 'applied', 'interview', 'offer'].includes(st(j.id)));
+  return `<div class="home">${seg(0)}<h1>想找哪一类工作？</h1><p class="lead">选一个，我带你看最适合的。</p>
     <div class="tiles">${CATS.map(c => `<a class="tile ${c.id}" href="#pick/${c.id}"><b>${esc(c.name)}</b><span>${pool(c.id).length} 个职位</span>${ART[c.id] || ''}</a>`).join('')}<a class="tile all" href="#pick/all"><b>还没想好</b><span>全部一起看</span>${ART.all}</a></div>
     ${doing.length ? `<a class="resume" href="#track"><span>继续上次的投递<small>${doing.length} 个职位在进行</small></span>${I.next}</a>` : ''}</div>`;
 }
@@ -84,41 +97,61 @@ function pick(cat) {
     ${pool(cat).length ? `<a class="txt" href="#see/${cat}/any">都可以，全部看</a>` : ''}`;
 }
 /* 3 一次一个 */
-function see(cat, m) {
-  const list = pool(cat, m);
-  if (!list.length) return head() + '<div class="state">这里的职位都看完了。</div><a class="btn pri" href="#home">选别的类型</a>';
+function see(cat, m, n = -1) {
+  const all = n < 0 ? pool(cat, m) : mpool(cat, m), list = n < 0 ? all : all.slice(n * 10, n * 10 + 10), rest = n < 0 ? 0 : all.length - n * 10 - 10;
+  if (!list.length) return head() + '<div class="state">这里的职位都看完了。</div><a class="btn pri" href="' + (n < 0 ? '#home' : '#my') + '">选别的类型</a>';
   return head(`<span id="pos">1 / ${list.length}</span>`) + `<div class="bar" id="bar">${list.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
   <div class="deck" id="deck" tabindex="0" aria-label="左右滑动看职位">${list.map(j => `<article class="jc ${j.cat}">
     <div class="top"><span class="fit">${fit(j)}</span>${ART[j.cat] || ''}</div>
     <div class="in"><h2>${esc(j.title)}</h2><p class="co">${esc(co(j.company))}</p>
     <ul class="f"><li>${j.mode === 'remote' ? I.home : I.pin}<span>${esc(way(j))}</span></li><li>${I.pay}<span>${esc(pay(j))}</span></li>
       <li>${I.cap}<span class="${j.fresh === 'stretch' ? 'warn' : 'good'}">${esc(exp(j))}</span></li>
-      ${['strong', 'medium'].includes(j.zh) ? `<li>${I.chat}<span>${j.zh === 'strong' ? '工作要用华语' : '华人或华资公司'}</span></li>` : ''}</ul>
-    <p class="why">${esc(j.why)}。</p>
+      ${['strong', 'medium'].includes(j.zh) ? `<li>${I.chat}<span>${j.zh === 'strong' ? '必须会华语' : j.my ? '会华语加分' : '华人或华资公司'}</span></li>` : ''}</ul>
+    ${j.why ? `<p class="why">${esc(j.why)}。</p>` : j.stack?.length ? `<p class="why">会用到 ${esc(j.stack.join('、'))}</p>` : ''}
     <div class="acts"><a class="btn pri wide" href="#job/${encodeURIComponent(j.id)}">看详情</a>
       <button class="btn" data-m="nope" data-id="${esc(j.id)}" aria-pressed="false">不考虑</button><button class="btn" data-m="saved" data-id="${esc(j.id)}" aria-pressed="${st(j.id) === 'saved'}">想投</button></div></div></article>`).join('')}
-    <article class="jc done"><h2>这一组看完了</h2><p>标了"想投"的都放在"我的投递"。</p><a class="btn pri" href="#track">看我想投的</a><a class="btn" href="#home">选别的类型</a></article></div>`;
+    <article class="jc done"><h2>${rest > 0 ? `还有 ${rest} 个` : '这一组看完了'}</h2><p>标了"想投"的都放在"我的投递"。</p>${rest > 0 ? `<a class="btn pri" href="#mysee/${cat}/${m}/${n + 1}">再看下一组</a><a class="btn" href="#track">看我想投的</a>` : '<a class="btn pri" href="#track">看我想投的</a>'}<a class="btn" href="${n < 0 ? '#home' : '#my'}">选别的类型</a></article></div>`;
 }
+/* 全马：选类型 → 选地区 → 一次一个，每组 10 个 */
+function my() {
+  const n = mpool('all').length;
+  return `<div class="home">${seg(1)}<h1>${n} 个应届生能投</h1><p class="lead">全马的 IT 职位，不看距离，只留欢迎应届生，或没要求工作经验的。</p>${zhBtn()}
+    <div class="tiles even">${MCATS.map(c => { const k = mpool(c.id).length; return k ? `<a class="tile ${c.id}" href="#mypick/${c.id}"><b>${esc(c.name)}</b><span>${k} 个职位</span>${ART[c.id] || ''}</a>` : `<div class="tile off"><b>${esc(c.name)}</b><span>目前没有</span></div>`; }).join('')}<a class="tile all" href="#mypick/all"><b>还没想好</b><span>全部一起看</span>${ART.all}</a></div>
+    <a class="resume" href="#market"><span>全马 IT 市场有多大？<small>各类工作的总数，和要中文的数量</small></span>${I.next}</a></div>`;
+}
+function mypick(cat) {
+  return head() + `<div class="banner ${cat}"><b>${esc(catName(cat))}</b>${ART[cat] || ''}</div><h1 class="ask">想在哪里工作？</h1>${zhBtn()}
+    <div class="opts two">${Object.entries(REG).map(([k, t]) => { const n = mpool(cat, k).length; return n ? `<a class="opt" href="#mysee/${cat}/${k}"><span><b>${t}</b></span><em>${n}</em></a>` : `<div class="opt off"><span><b>${t}</b></span><em>0</em></div>`; }).join('')}</div>
+    ${mpool(cat).length ? `<a class="txt" href="#mysee/${cat}/any">都可以，全部看</a>` : ''}`;
+}
+function market() {
+  const top = Math.max(...M.market.map(x => x.total));
+  return head() + `<div class="page"><h1>全马有 ${M.total.toLocaleString()} 个 IT 职位</h1><p class="lead">JobStreet 上所有年资的 IT 职位，${md(date(M.updated))}的数量。其中 ${M.zhTotal} 个广告提到华语。</p>
+    <div class="mk">${[...M.market].sort((a, b) => b.total - a.total).map(x => `<div><b>${esc(x.name)}</b><em>${x.total}</em><span><i style="width:${x.total / top * 100}%"></i><i class="z" style="width:${x.zh / top * 100}%"></i></span><small>${x.zh ? `${x.zh} 个提到华语` : '没有提到华语的'}</small></div>`).join('')}</div>
+    <h2 class="ask">应届生能投的，在哪些地区</h2>${(r => { const t = Math.max(...r.map(x => x[1])); return `<div class="mk">${r.map(([n, k, z]) => `<div><b>${n}</b><em>${k}</em><span><i style="width:${k / t * 100}%"></i><i class="z" style="width:${z / t * 100}%"></i></span><small>${z ? `${z} 个必须会华语` : '没有必须会华语的'}</small></div>`).join('')}</div>`; })(Object.entries(REG).map(([k, n]) => { const l = MY.filter(j => j.fresh !== 'stretch' && regOf(j) === k); return [n, l.length, l.filter(j => j.zh === 'strong').length]; }).sort((a, b) => b[1] - a[1]))}
+    <p class="lead">上面的总数里，提到华语包括必须会和只是加分。大部分职位要工作经验。</p></div>`;
+}
+
 /* 详情 */
 function job(id) {
-  const j = D.jobs.find(x => x.id === id);
+  const j = BY[id];
   if (!j) return head() + '<div class="state">这个职位已经不在清单里，可能下架了。</div>';
   const b = (k, t) => `<button class="btn" data-m="${k}" data-id="${esc(id)}" aria-pressed="${st(id) === k}">${t}</button>`;
   return head() + `<div class="dt"><div class="banner ${j.cat}"><span class="fit">${fit(j)}</span>${ART[j.cat] || ''}</div>
     <h1>${esc(j.title)}</h1><p class="co">${esc(j.company)}</p>
     <div class="trio"><div><small>上班</small><b>${esc(way(j))}</b></div><div><small>薪水</small><b>${esc(pay(j))}</b></div><div><small>经验</small><b>${esc(exp(j))}</b></div></div>
-    <h3>为什么适合你</h3><p>${esc(j.why)}。</p>
-    <div class="risk"><h3>先留意</h3><p>${esc(j.risk)}。</p></div>
-    <details><summary>更多资料${I.next}</summary><dl><dt>地点</dt><dd>${esc(j.area)}</dd><dt>经验要求</dt><dd>${esc(j.freshNote)}</dd>
-      <dt>华语</dt><dd>${esc(j.zhNote || '广告没提到')}</dd><dt>公司评分</dt><dd>${j.rating ? `${j.rating.toFixed(1)} / 5，JobStreet ${j.reviews} 条评价` : 'JobStreet 没有足够评价'}</dd>
-      <dt>会用到</dt><dd>${esc((j.stack || []).join('、') || '没写')}</dd><dt>刊登</dt><dd>${md(date(j.posted))}${old(j) ? '，超过 3 周，可能快截止' : ''}</dd><dt>匹配分数</dt><dd>${score(j)} / 100</dd></dl></details>
+    ${j.why ? `<h3>为什么适合你</h3><p>${esc(j.why)}。</p>` : j.stack?.length ? `<h3>会用到</h3><p>${esc(j.stack.join('、'))}</p>` : ''}
+    ${j.risk ? `<div class="risk"><h3>先留意</h3><p>${esc(j.risk)}。</p></div>` : ''}
+    <details${j.my ? ' open' : ''}><summary>更多资料${I.next}</summary><dl><dt>地点</dt><dd>${esc(j.area)}</dd><dt>经验要求</dt><dd>${esc(j.freshNote)}</dd>
+      <dt>华语</dt><dd>${esc(j.zhNote || '广告没提到')}</dd><dt>公司评分</dt><dd>${j.rating ? `${j.rating.toFixed(1)} / 5，JobStreet ${j.reviews} 条评价` : j.my ? '还没查' : 'JobStreet 没有足够评价'}</dd>
+      <dt>会用到</dt><dd>${esc((j.stack || []).join('、') || '没写')}</dd><dt>刊登</dt><dd>${md(date(j.posted))}${old(j) ? '，超过 3 周，可能快截止' : ''}</dd>${j.my ? '' : `<dt>匹配分数</dt><dd>${score(j)} / 100</dd>`}</dl></details>
     <h3>我的进度</h3><div class="steps">${b('saved', '想投')}${b('applied', '已投')}${b('interview', '面试')}${b('offer', 'Offer')}</div><div class="minor">${b('rejected', '没下文')}${b('nope', '不考虑')}</div>
     <h3><label for="note">备注</label></h3><textarea id="note" data-id="${esc(id)}" placeholder="例如：1 月 5 日投了，下周跟进">${esc(marks[id]?.note)}</textarea></div>
     <div class="cta"><a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener">去 ${esc(j.source)} 申请${I.out}</a></div>`;
 }
 /* 我的投递 */
 function track() {
-  const g = Object.entries({ interview: '面试中', offer: '拿到 Offer', applied: '已投，等回复', saved: '想投，还没投', rejected: '没下文', nope: '不考虑' }).map(([k, t]) => [t, D.jobs.filter(j => st(j.id) === k)]).filter(x => x[1].length);
+  const g = Object.entries({ interview: '面试中', offer: '拿到 Offer', applied: '已投，等回复', saved: '想投，还没投', rejected: '没下文', nope: '不考虑' }).map(([k, t]) => [t, MY.filter(j => st(j.id) === k)]).filter(x => x[1].length);
   return `<div class="page"><h1>我的投递</h1>${g.length ? g.map(([t, l]) => `<h2>${t}</h2>${l.map(j => `<a class="r" href="#job/${encodeURIComponent(j.id)}"><i class="sq ${j.cat}">${ART[j.cat] || ''}</i><span><b>${esc(j.title)}</b><small>${esc(co(j.company))}${marks[j.id].at ? '，' + md(new Date(marks[j.id].at)) : ''}</small></span>${I.next}</a>`).join('')}`).join('')
     : '<div class="empty"><h3>还没有职位</h3><p>看职位时按"想投"，就会放在这里，之后一路记录到面试和 Offer。</p><a class="btn pri" href="#home">去找工作</a></div>'}</div>`;
 }
@@ -127,7 +160,7 @@ function settings() {
   const inst = matchMedia('(display-mode: standalone)').matches;
   return `<div class="page"><h1>设置</h1><h2><label for="km">离家近：<span id="kmv">${set.km}</span> 公里内</label></h2><input id="km" type="range" min="10" max="35" value="${set.km}">
     ${inst ? '' : `<h2>装到手机</h2>${evt ? '<button class="btn pri" id="inst">安装</button>' : '<p class="lead">用 Chrome 打开，按右上角 ⋮，选"安装应用"或"加到主屏幕"。</p>'}`}
-    <h2>职位资料</h2><p class="lead">${md(date(D.updated))}更新，共 ${D.jobs.length} 个。想更新就跟 Claude 说"更新职位"。</p>
+    <h2>职位资料</h2><p class="lead">${md(date(D.updated))}更新，离家近和远程 ${D.jobs.length} 个，全马 ${MY.length} 个。想更新就跟 Claude 说"更新职位"。</p>
     <details><summary>看过但没放进来的 ${D.excluded.length} 个${I.next}</summary>${D.excluded.map(x => `<a class="r" href="${esc(x.url)}" target="_blank" rel="noopener"><span><b>${esc(x.title)}</b><small>${esc(x.company)}：${esc(x.reason)}</small></span></a>`).join('')}</details>
     <details><summary>备份标记和备注${I.next}</summary><p class="lead">资料只存在这台手机，换手机前先复制。</p><div class="two"><button class="btn" id="exp">复制备份</button><button class="btn" id="imp">还原</button></div><textarea id="bk" style="margin:12px 0" aria-label="备份内容" placeholder="还原时把备份贴在这里"></textarea></details>
     <details><summary>怎么排序${I.next}</summary><p class="lead" style="padding-bottom:18px">照你给的顺序：离家距离 35 分，远程或 hybrid 25 分，华语环境 20 分，薪水 12 分，公司评价 8 分。远程的距离算满分。</p></details></div>`;
@@ -138,9 +171,10 @@ const parts = () => decodeURIComponent(location.hash.slice(1) || 'home').split('
 const pos = {};
 function route() {
   if (!D) return;
-  const [p, a, b] = parts(), cat = a === 'all' || CATS.some(c => c.id === a) ? a : 'all';
-  $('view').innerHTML = p === 'pick' ? pick(cat) : p === 'see' ? see(cat, MODES[b] ? b : 'any') : p === 'job' ? job(a) : p === 'track' ? track() : p === 'settings' ? settings() : home();
-  document.body.classList.toggle('focus', ['pick', 'see', 'job'].includes(p));
+  const [p, a, b, g] = parts(), cat = a === 'all' || [...CATS, ...MCATS].some(c => c.id === a) ? a : 'all';
+  document.body.classList.remove('still');
+  $('view').innerHTML = p === 'my' ? my() : p === 'market' ? market() : p === 'mypick' ? mypick(cat) : p === 'mysee' ? see(cat, REG[b] ? b : 'any', +g || 0) : p === 'pick' ? pick(cat) : p === 'see' ? see(cat, MODES[b] ? b : 'any') : p === 'job' ? job(a) : p === 'track' ? track() : p === 'settings' ? settings() : home();
+  document.body.classList.toggle('focus', ['pick', 'see', 'job', 'mypick', 'mysee', 'market'].includes(p));
   document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === (['track', 'settings'].includes(p) ? p : 'home')));
   scrollTo(0, 0);
   const deck = $('deck');
@@ -158,7 +192,8 @@ function route() {
 addEventListener('hashchange', () => { hops++; route(); });
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if ('back' in t.dataset) { if (hops > 0) { hops -= 2; history.back(); } else location.hash = parts()[0] === 'see' ? '#pick/' + parts()[1] : '#home'; return; }
+  if ('back' in t.dataset) { if (hops > 0) { hops -= 2; history.back(); } else { const [p, a] = parts(); location.hash = p === 'see' ? '#pick/' + a : p === 'mysee' ? '#mypick/' + a : ['mypick', 'market'].includes(p) ? '#my' : '#home'; } return; }
+  if ('zh' in t.dataset) { set.zh = !set.zh; save('wd.settings', set); const y = scrollY; route(); document.body.classList.add('still'); scrollTo(0, y); document.querySelector('[data-zh]')?.focus({ preventScroll: true }); return; }
   if (t.dataset.m) {
     const { m, id } = t.dataset, v = st(id) === m ? '' : m;
     mark(id, { status: v, at: v ? Date.now() : 0 });
@@ -178,6 +213,11 @@ document.addEventListener('input', e => {
   if (t.id === 'note') { const id = t.dataset.id, v = t.value; clearTimeout(noteT); noteT = setTimeout(() => mark(id, { note: v }), 300); }
 });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); evt = e; });
-fetch('data/jobs.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { D = d; CATS = d.categories; route(); })
-  .catch(() => { $('view').innerHTML = '<div class="state">读取不到资料，请连上网络后重新打开。</div>'; });
+const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); });
+Promise.all([get('data/jobs.json'), get('data/my.json')]).then(([d, m]) => {
+  D = d; M = m; CATS = d.categories; MCATS = m.categories;
+  const has = new Set(d.jobs.map(j => j.id));
+  MY = [...d.jobs, ...m.jobs.filter(j => !has.has(j.id)).map(j => ({ ...j, my: true }))];
+  BY = Object.fromEntries(MY.map(j => [j.id, j])); route();
+}).catch(() => { $('view').innerHTML = '<div class="state">读取不到资料，请连上网络后重新打开。</div>'; });
 })();
