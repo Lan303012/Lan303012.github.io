@@ -33,6 +33,8 @@ Object.assign(ART, {
 ART.all = art('<rect x="30" y="40" width="32" height="32" rx="9" fill="#ffc93c"/><rect x="68" y="40" width="32" height="32" rx="9" fill="#8fe3c4"/><rect x="30" y="78" width="32" height="32" rx="9" fill="#ff9b7d"/><rect x="68" y="78" width="32" height="32" rx="9" fill="#a8dbff"/>');
 
 /* 状态 */
+const wide = matchMedia('(min-width:1000px)');
+let undo, sel = '', at = 0, F = { q: '', sort: 'fit' };
 let D = null, M = null, MY = [], BY = {}, CATS = [], MCATS = [], hops = 0, evt = null, noteT, toastT;
 let marks = load('wd.marks', {});
 const set = Object.assign({ km: 20, zh: false }, load('wd.settings', {}));
@@ -79,7 +81,7 @@ const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(
 const md = d => `${d.getMonth() + 1} 月 ${d.getDate()} 日`;
 const old = j => (Date.now() - date(j.posted)) / 864e5 > 21;
 const head = (t = '') => `<div class="head"><button class="round" data-back aria-label="返回">${I.back}</button><b>${t}</b><span style="width:44px"></span></div>`;
-function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('show'), 1500); }
+function toast(t, u) { undo = u; $('toast').innerHTML = esc(t) + (u ? '<button data-undo>撤销</button>' : ''); $('toast').classList.toggle('act', !!u); $('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('show'), u ? 5000 : 1500); }
 
 /* 1 选类型 */
 function home() {
@@ -133,19 +135,20 @@ function market() {
 }
 
 /* 详情 */
-function job(id) {
+function job(id, pane) {
   const j = BY[id];
   if (!j) return head() + '<div class="state">这个职位已经不在清单里，可能下架了。</div>';
   const b = (k, t) => `<button class="btn" data-m="${k}" data-id="${esc(id)}" aria-pressed="${st(id) === k}">${t}</button>`;
-  return head() + `<div class="dt"><div class="banner ${j.cat}"><span class="fit">${fit(j)}</span>${ART[j.cat] || ''}</div>
+  const prog = `<h3>我的进度</h3><div class="steps">${b('saved', '想投')}${b('applied', '已投')}${b('interview', '面试')}${b('offer', 'Offer')}</div><div class="minor">${b('rejected', '没下文')}${b('nope', '不考虑')}</div>`;
+  return (pane ? '' : head()) + `<div class="dt"><div class="banner ${j.cat}"><span class="fit">${fit(j)}</span>${ART[j.cat] || ''}</div>
     <h1>${esc(j.title)}</h1><p class="co">${esc(j.company)}</p>
     <div class="trio"><div><small>上班</small><b>${esc(way(j))}</b></div><div><small>薪水</small><b>${esc(pay(j))}</b></div><div><small>经验</small><b>${esc(exp(j))}</b></div></div>
-    ${j.why ? `<h3>为什么适合你</h3><p>${esc(j.why)}。</p>` : j.stack?.length ? `<h3>会用到</h3><p>${esc(j.stack.join('、'))}</p>` : ''}
+    ${pane ? prog : ''}${j.why ? `<h3>为什么适合你</h3><p>${esc(j.why)}。</p>` : j.stack?.length ? `<h3>会用到</h3><p>${esc(j.stack.join('、'))}</p>` : ''}
     ${j.risk ? `<div class="risk"><h3>先留意</h3><p>${esc(j.risk)}。</p></div>` : ''}
-    <details${j.my ? ' open' : ''}><summary>更多资料${I.next}</summary><dl><dt>地点</dt><dd>${esc(j.area)}</dd><dt>经验要求</dt><dd>${esc(j.freshNote)}</dd>
+    <details${j.my || pane ? ' open' : ''}><summary>更多资料${I.next}</summary><dl><dt>地点</dt><dd>${esc(j.area)}</dd><dt>经验要求</dt><dd>${esc(j.freshNote)}</dd>
       <dt>华语</dt><dd>${esc(j.zhNote || '广告没提到')}</dd><dt>公司评分</dt><dd>${j.rating ? `${j.rating.toFixed(1)} / 5，JobStreet ${j.reviews} 条评价` : j.my ? '还没查' : 'JobStreet 没有足够评价'}</dd>
       <dt>会用到</dt><dd>${esc((j.stack || []).join('、') || '没写')}</dd><dt>刊登</dt><dd>${md(date(j.posted))}${old(j) ? '，超过 3 周，可能快截止' : ''}</dd>${j.my ? '' : `<dt>匹配分数</dt><dd>${score(j)} / 100</dd>`}</dl></details>
-    <h3>我的进度</h3><div class="steps">${b('saved', '想投')}${b('applied', '已投')}${b('interview', '面试')}${b('offer', 'Offer')}</div><div class="minor">${b('rejected', '没下文')}${b('nope', '不考虑')}</div>
+    ${pane ? '' : prog}
     <h3><label for="note">备注</label></h3><textarea id="note" data-id="${esc(id)}" placeholder="例如：1 月 5 日投了，下周跟进">${esc(marks[id]?.note)}</textarea></div>
     <div class="cta"><a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener">去 ${esc(j.source)} 申请${I.out}</a></div>`;
 }
@@ -162,8 +165,54 @@ function settings() {
     ${inst ? '' : `<h2>装到手机</h2>${evt ? '<button class="btn pri" id="inst">安装</button>' : '<p class="lead">用 Chrome 打开，按右上角 ⋮，选"安装应用"或"加到主屏幕"。</p>'}`}
     <h2>职位资料</h2><p class="lead">${md(date(D.updated))}更新，离家近和远程 ${D.jobs.length} 个，全马 ${MY.length} 个。想更新就跟 Claude 说"更新职位"。</p>
     <details><summary>看过但没放进来的 ${D.excluded.length} 个${I.next}</summary>${D.excluded.map(x => `<a class="r" href="${esc(x.url)}" target="_blank" rel="noopener"><span><b>${esc(x.title)}</b><small>${esc(x.company)}：${esc(x.reason)}</small></span></a>`).join('')}</details>
-    <details><summary>备份标记和备注${I.next}</summary><p class="lead">资料只存在这台手机，换手机前先复制。</p><div class="two"><button class="btn" id="exp">复制备份</button><button class="btn" id="imp">还原</button></div><textarea id="bk" style="margin:12px 0" aria-label="备份内容" placeholder="还原时把备份贴在这里"></textarea></details>
+    <details><summary>备份标记和备注${I.next}</summary><p class="lead">标记只存在这个浏览器，手机和电脑不会自动同步。要搬过去，就在这边复制，到另一边还原。</p><div class="two"><button class="btn" id="exp">复制备份</button><button class="btn" id="imp">还原</button></div><textarea id="bk" style="margin:12px 0" aria-label="备份内容" placeholder="还原时把备份贴在这里"></textarea></details>
     <details><summary>怎么排序${I.next}</summary><p class="lead" style="padding-bottom:18px">照你给的顺序：离家距离 35 分，远程或 hybrid 25 分，华语环境 20 分，薪水 12 分，公司评价 8 分。远程的距离算满分。</p></details></div>`;
+}
+
+/* 电脑版：筛选、清单、详情在同一个画面 */
+const TS = { any: '全部', interview: '面试中', offer: 'Offer', applied: '已投', saved: '想投', rejected: '没下文', nope: '不考虑' };
+const tpool = k => MY.filter(j => k === 'any' ? st(j.id) && st(j.id) !== 'nope' : st(j.id) === k).sort((a, b) => (marks[b.id].at || 0) - (marks[a.id].at || 0));
+const scope = () => { const [p, a, b] = parts(), s = p === 'track' ? 'track' : p.startsWith('my') ? 'my' : 'near';
+  return s === 'track' ? { s, area: TS[a] ? a : 'any' } : { s, cat: (s === 'my' ? MCATS : CATS).some(c => c.id === a) ? a : 'all', area: (s === 'my' ? REG : MODES)[b] ? b : 'any' }; };
+const dpool = ({ s, cat, area }) => s === 'track' ? tpool(area) : s === 'my' ? mpool(cat, area) : pool(cat, area);
+function dlist() {
+  const q = F.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const l = dpool(scope()).filter(j => { const t = [j.title, j.company, j.area, ...(j.stack || [])].join(' ').toLowerCase(); return q.every(w => t.includes(w)); });
+  return F.sort === 'pay' ? l.sort((a, b) => (b.salMax || 0) - (a.salMax || 0)) : F.sort === 'new' ? l.sort((a, b) => b.posted.localeCompare(a.posted)) : l;
+}
+function desk() {
+  const c = scope(), base = c.s === 'my' ? '#mysee/' : '#see/';
+  const row = (href, t, n, on, dot = '') => `<a data-go href="${href}"${on ? ' aria-current="true"' : ''}${n ? '' : ' class="nil"'}>${dot}<span>${esc(t)}</span><em>${n}</em></a>`;
+  const n = (cat, area) => dpool({ s: c.s, cat, area }).length;
+  const areas = c.s === 'my' ? Object.entries(REG) : Object.entries(MODES).map(([k, [t]]) => [k, k === 'near' ? `${set.km} 公里内` : k === 'far' ? `超过 ${set.km} 公里` : t]);
+  return `<div class="desk"><aside id="flt" aria-label="筛选">${c.s === 'track' ? `<h1>我的投递</h1><h2>进度</h2>${Object.entries(TS).map(([k, t]) => row('#track/' + k, t, tpool(k).length, k === c.area)).join('')}`
+    : `<div class="seg"><a data-go href="#see/${CATS.some(x => x.id === c.cat) ? c.cat : 'all'}/any"${c.s === 'near' ? ' aria-current="page"' : ''}>近和远程</a><a data-go href="#mysee/${c.cat}/any"${c.s === 'my' ? ' aria-current="page"' : ''}>全马</a></div>
+    ${c.s === 'my' ? zhBtn() : ''}<h2>类型</h2>${row(`${base}all/${c.area}`, '全部', n('all', c.area), c.cat === 'all', '<i class="dot all"></i>')}${(c.s === 'my' ? MCATS : CATS).map(x => row(`${base}${x.id}/${c.area}`, x.name, n(x.id, c.area), x.id === c.cat, `<i class="dot ${x.id}"></i>`)).join('')}
+    <h2>${c.s === 'my' ? '地区' : '上班方式'}</h2>${row(`${base}${c.cat}/any`, '全部', n(c.cat, 'any'), c.area === 'any')}${areas.map(([k, t]) => row(`${base}${c.cat}/${k}`, t, n(c.cat, k), k === c.area)).join('')}`}</aside>
+  <section class="mid" aria-label="职位清单"><div class="tools"><input id="q" type="search" value="${esc(F.q)}" placeholder="搜职位、公司或技术" aria-label="搜职位、公司或技术">
+    <div class="line"><b id="cnt" role="status"></b><select id="sort" aria-label="排序">${Object.entries({ fit: c.s === 'track' ? '最近更新' : '最适合', pay: '薪水高到低', new: '最新刊登' }).map(([k, t]) => `<option value="${k}"${F.sort === k ? ' selected' : ''}>${t}</option>`).join('')}</select></div></div>
+    <div id="dl"></div></section><section id="dd" aria-label="职位详情"></section></div>`;
+}
+function paint(focus) {
+  const l = dlist(), box = $('dl'), y = box.scrollTop, track = scope().s === 'track';
+  let i = l.findIndex(j => j.id === sel);
+  if (i < 0) i = Math.min(at, l.length - 1);
+  at = Math.max(0, i); const was = $('dd').dataset.id; sel = l[i]?.id || '';
+  $('cnt').textContent = `${l.length} 个职位`;
+  box.innerHTML = l.map(j => `<button class="it ${j.cat}" data-sel="${esc(j.id)}"${j.id === sel ? ' aria-current="true"' : ''}><i></i><span><b>${esc(j.title)}</b><small>${esc(co(j.company))}</small><small>${esc(way(j))}</small>
+    <span class="pay"><strong${j.salMin ? '' : ' class="no"'}>${esc(pay(j))}</strong>${track || st(j.id) ? `<u class="k">${ST[st(j.id)]}</u>` : ''}${j.zh === 'strong' ? '<u>要会华语</u>' : ''}</span></span></button>`).join('')
+    || `<div class="state">${F.q ? '找不到，换个词试试。' : track ? '这里还没有职位。看职位时按"想投"，就会放进来。' : '没有符合的职位，换个条件看看。'}</div>`;
+  box.scrollTop = y;
+  $('dd').innerHTML = sel ? job(sel, true) : ''; $('dd').dataset.id = sel;
+  if (was !== sel) $('dd').scrollTop = 0;
+  const cur = box.querySelector('[aria-current]');
+  if (cur) { const a = cur.offsetTop - box.offsetTop; if (a < box.scrollTop) box.scrollTop = a - 8; else if (a + cur.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = a + cur.offsetHeight - box.clientHeight + 8; if (focus) cur.focus({ preventScroll: true }); }
+}
+function setMark(id, m) {
+  const old = marks[id] && { ...marks[id] }, v = st(id) === m ? '' : m;
+  mark(id, { status: v, at: v ? Date.now() : 0 });
+  toast(v ? '已标记：' + ST[v] : '已取消', wide.matches && (() => { if (old) marks[id] = old; else delete marks[id]; save('wd.marks', marks); sel = id; route(); }));
+  return v;
 }
 
 /* 路由 */
@@ -173,6 +222,17 @@ function route() {
   if (!D) return;
   const [p, a, b, g] = parts(), cat = a === 'all' || [...CATS, ...MCATS].some(c => c.id === a) ? a : 'all';
   document.body.classList.remove('still');
+  const isDesk = wide.matches && ['pick', 'see', 'mypick', 'mysee', 'track'].includes(p);
+  document.body.classList.toggle('desktop', isDesk);
+  if (isDesk) {
+    const y = $('flt')?.scrollTop || 0, key = scope().s + scope().cat + scope().area;
+    if (F.key !== key) { if (F.key) sel = ''; F.key = key; at = 0; if ($('dl')) $('dl').scrollTop = 0; }
+    document.body.classList.toggle('still', !!$('flt')); document.body.classList.remove('focus');
+    const ly = $('dl')?.scrollTop || 0;
+    $('view').innerHTML = desk(); paint(); $('flt').scrollTop = y; if (ly) $('dl').scrollTop = ly;
+    document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === (p === 'track' ? p : 'home')));
+    return;
+  }
   $('view').innerHTML = p === 'my' ? my() : p === 'market' ? market() : p === 'mypick' ? mypick(cat) : p === 'mysee' ? see(cat, REG[b] ? b : 'any', +g || 0) : p === 'pick' ? pick(cat) : p === 'see' ? see(cat, MODES[b] ? b : 'any') : p === 'job' ? job(a) : p === 'track' ? track() : p === 'settings' ? settings() : home();
   document.body.classList.toggle('focus', ['pick', 'see', 'job', 'mypick', 'mysee', 'market'].includes(p));
   document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === (['track', 'settings'].includes(p) ? p : 'home')));
@@ -190,15 +250,27 @@ function route() {
   }
 }
 addEventListener('hashchange', () => { hops++; route(); });
+wide.addEventListener('change', route);
+document.addEventListener('keydown', e => {
+  if (!$('dl') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('textarea,select')) return;
+  const inQ = e.target.id === 'q', d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (d) { const l = dlist(), i = Math.max(0, Math.min(l.length - 1, l.findIndex(j => j.id === sel) + d)); if (!l.length) return; e.preventDefault(); sel = l[i].id; paint(!inQ); }
+  else if (!inQ && e.key === '/') { e.preventDefault(); $('q').focus(); }
+});
 document.addEventListener('click', e => {
+  const go = e.target.closest('a[data-go]');
+  if (go && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); const h = go.getAttribute('href'); if (location.hash !== h) { hops--; location.replace(h); } return; }
   const t = e.target.closest('button'); if (!t) return;
+  if ('undo' in t.dataset) { const u = undo; $('toast').classList.remove('show'); u?.(); return; }
+  if (t.dataset.sel) { sel = t.dataset.sel; paint(true); return; }
   if ('back' in t.dataset) { if (hops > 0) { hops -= 2; history.back(); } else { const [p, a] = parts(); location.hash = p === 'see' ? '#pick/' + a : p === 'mysee' ? '#mypick/' + a : ['mypick', 'market'].includes(p) ? '#my' : '#home'; } return; }
   if ('zh' in t.dataset) { set.zh = !set.zh; save('wd.settings', set); const y = scrollY; route(); document.body.classList.add('still'); scrollTo(0, y); document.querySelector('[data-zh]')?.focus({ preventScroll: true }); return; }
   if (t.dataset.m) {
-    const { m, id } = t.dataset, v = st(id) === m ? '' : m;
-    mark(id, { status: v, at: v ? Date.now() : 0 });
+    const { m, id } = t.dataset, nt = $('note');
+    if (nt?.dataset.id === id) { clearTimeout(noteT); mark(id, { note: nt.value }); }
+    const v = setMark(id, m);
+    if ($('dl')) { route(); document.querySelector(`#dd [data-m="${m}"]`)?.focus({ preventScroll: true }); return; }
     document.querySelectorAll('[data-m]').forEach(x => { if (x.dataset.id === id) x.setAttribute('aria-pressed', x.dataset.m === v); });
-    toast(v ? '已标记：' + ST[v] : '已取消');
     const c = t.closest('.jc');
     if (c && v) setTimeout(() => c.nextElementSibling && $('deck')?.scrollTo({ left: c.nextElementSibling.offsetLeft - 20, behavior: 'smooth' }), 350);
     return;
@@ -209,6 +281,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.id === 'q') { F.q = t.value; at = 0; paint(); }
+  if (t.id === 'sort') { F.sort = t.value; sel = ''; at = 0; $('dl').scrollTop = 0; paint(); }
   if (t.id === 'km') { set.km = +t.value; $('kmv').textContent = set.km; save('wd.settings', set); }
   if (t.id === 'note') { const id = t.dataset.id, v = t.value; clearTimeout(noteT); noteT = setTimeout(() => mark(id, { note: v }), 300); }
 });
